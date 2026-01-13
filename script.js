@@ -1,17 +1,26 @@
 const input = document.getElementById("todoInput");
 const list = document.getElementById("todoList");
 const addBtn = document.getElementById("addBtn");
+const clearBtn = document.getElementById("clearBtn");
+const todoCount = document.getElementById("todoCount");
 
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
 
 // Save todos to localStorage
 function saveTodos() {
   localStorage.setItem("todos", JSON.stringify(todos));
+  updateCount();
+}
+
+function updateCount() {
+  const activeCount = todos.filter(t => !t.completed).length;
+  todoCount.textContent = `${activeCount} item${activeCount !== 1 ? 's' : ''} left`;
 }
 
 // Render todos to the page
 function renderTodos() {
   list.innerHTML = "";
+  updateCount();
 
   todos.forEach((todo, index) => {
     const li = document.createElement("li");
@@ -60,6 +69,11 @@ function deleteTodo(index) {
 
 // Event listeners
 addBtn.addEventListener("click", addTodo);
+clearBtn.addEventListener("click", () => {
+  todos = todos.filter(t => !t.completed);
+  saveTodos();
+  renderTodos();
+});
 input.addEventListener("keypress", (e) => {
   if (e.key === "Enter") addTodo();
 });
