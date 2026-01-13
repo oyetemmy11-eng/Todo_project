@@ -22,8 +22,15 @@
     <ul id="todoList"></ul>
 
     <div class="footer">
-      <span id="todoCount">0 items left</span>
-      <button id="clearBtn">Clear Completed</button>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div class="footer-bottom">
+        <span id="todoCount">0 items left</span>
+        <button id="clearBtn">Clear Completed</button>
+      </div>
     </div>
   </div>
 

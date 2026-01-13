@@ -3,8 +3,10 @@ const list = document.getElementById("todoList");
 const addBtn = document.getElementById("addBtn");
 const clearBtn = document.getElementById("clearBtn");
 const todoCount = document.getElementById("todoCount");
+const filterBtns = document.querySelectorAll(".filter-btn");
 
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
+let currentFilter = "all";
 
 // Save todos to localStorage
 function saveTodos() {
@@ -22,19 +24,26 @@ function renderTodos() {
   list.innerHTML = "";
   updateCount();
 
-  todos.forEach((todo, index) => {
+  const filteredTodos = todos.filter(todo => {
+    if (currentFilter === "active") return !todo.completed;
+    if (currentFilter === "completed") return todo.completed;
+    return true;
+  });
+
+  filteredTodos.forEach((todo) => {
+    const originalIndex = todos.indexOf(todo);
     const li = document.createElement("li");
     if (todo.completed) li.classList.add("completed");
 
     const span = document.createElement("span");
     span.textContent = todo.text;
-    span.addEventListener("click", () => toggleTodo(index));
+    span.addEventListener("click", () => toggleTodo(originalIndex));
 
     const deleteBtn = document.createElement("button");
     deleteBtn.innerHTML = "&times;";
     deleteBtn.className = "delete";
     deleteBtn.title = "Delete task";
-    deleteBtn.addEventListener("click", () => deleteTodo(index));
+    deleteBtn.addEventListener("click", () => deleteTodo(originalIndex));
 
     li.appendChild(span);
     li.appendChild(deleteBtn);
@@ -74,6 +83,16 @@ clearBtn.addEventListener("click", () => {
   saveTodos();
   renderTodos();
 });
+
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.getAttribute("data-filter");
+    renderTodos();
+  });
+});
+
 input.addEventListener("keypress", (e) => {
   if (e.key === "Enter") addTodo();
 });
