@@ -22,8 +22,9 @@ function renderTodos() {
     span.addEventListener("click", () => toggleTodo(index));
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
+    deleteBtn.innerHTML = "&times;";
     deleteBtn.className = "delete";
+    deleteBtn.title = "Delete task";
     deleteBtn.addEventListener("click", () => deleteTodo(index));
 
     li.appendChild(span);
