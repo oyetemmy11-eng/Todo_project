@@ -24,10 +24,10 @@ body {
 .app {
   background: var(--card-bg);
   width: 100%;
-  max-width: 400px;
+  max-width: 800px;
   padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
 }
 
 h2 {
@@ -36,12 +36,16 @@ h2 {
   margin-bottom: 24px;
   color: var(--text-main);
   letter-spacing: -0.025em;
+  text-align: center;
 }
 
 .input-group {
   display: flex;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 input {
@@ -78,45 +82,78 @@ ul {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
 }
 
 li {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: transform 0.1s, box-shadow 0.1s;
+  width: 180px;
+  min-height: 180px;
+  padding: 20px;
+  background: #fef9c3;
+  border: none;
+  border-radius: 2px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+li:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+li:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+li:nth-child(3n) {
+  transform: rotate(1.5deg);
 }
 
 li:hover {
-  border-color: #cbd5e1;
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+li.completed {
+  background: #f1f5f9;
+  opacity: 0.8;
 }
 
 li.completed span {
   text-decoration: line-through;
   color: var(--text-muted);
-  opacity: 0.6;
 }
 
 li span {
   cursor: pointer;
   flex: 1;
-  font-size: 0.95rem;
-  font-weight: 400;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #422006;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .delete {
+  align-self: flex-end;
   background: transparent;
-  color: var(--text-muted);
-  padding: 6px;
-  font-size: 0.8rem;
-  border-radius: 6px;
-  opacity: 0;
+  color: #92400e;
+  padding: 4px;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  opacity: 0.6;
   transition: all 0.2s;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
 }
 
 li:hover .delete {
@@ -124,45 +161,24 @@ li:hover .delete {
 }
 
 .delete:hover {
-  background: #fee2e2;
+  background: rgba(0,0,0,0.05);
   color: var(--danger);
 }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 20px;
+  margin-top: 40px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: block;
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-/* Adjusting layout for filters */
-.footer {
-  display: block;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
 }
 
 .filters {
   display: flex;
   justify-content: center;
   gap: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .filter-btn {
@@ -170,9 +186,9 @@ li:hover .delete {
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 4px 12px;
+  padding: 6px 14px;
   border-radius: 6px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
   transition: all 0.2s;
 }
