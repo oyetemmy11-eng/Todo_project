@@ -4,9 +4,22 @@ const addBtn = document.getElementById("addBtn");
 const clearBtn = document.getElementById("clearBtn");
 const todoCount = document.getElementById("todoCount");
 const filterBtns = document.querySelectorAll(".filter-btn");
+const themeToggle = document.getElementById("themeToggle");
 
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
 let currentFilter = "all";
+let theme = localStorage.getItem("theme") || "light";
+
+// Apply theme on load
+document.documentElement.setAttribute("data-theme", theme);
+
+themeToggle.addEventListener("click", () => {
+  theme = theme === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+});
+
+const colors = ["#fef9c3", "#fecaca", "#bfdbfe", "#bbf7d0", "#ddd6fe", "#ffd7ba"];
 
 // Save todos to localStorage
 function saveTodos() {
@@ -34,6 +47,12 @@ function renderTodos() {
     const originalIndex = todos.indexOf(todo);
     const li = document.createElement("li");
     if (todo.completed) li.classList.add("completed");
+    
+    // Assign a stable color based on index if not present
+    if (!todo.color) {
+      todo.color = colors[originalIndex % colors.length];
+    }
+    li.style.backgroundColor = todo.color;
 
     const span = document.createElement("span");
     span.textContent = todo.text;
